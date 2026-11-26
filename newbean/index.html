@@ -8,27 +8,36 @@
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="新豆開発">
 <script>
-  // 両アプリの実行URL（…/exec で終わるもの）をここに貼ってください
   var APP_URL = "https://script.google.com/macros/s/AKfycbw39SPGdZj2ih6YP1LTzoz94K4evez_CLlHVulY01YAd2CsZD_Taae7v5mlvV7sQIQykg/exec";
-  setTimeout(function () {
-    if (APP_URL && APP_URL.indexOf("https://script.google.com/macros/s/AKfycbw39SPGdZj2ih6YP1LTzoz94K4evez_CLlHVulY01YAd2CsZD_Taae7v5mlvV7sQIQykg/exec") === -1) {
-      location.replace(APP_URL);
-    }
-  }, 400);
+  var isStandalone = (window.navigator.standalone === true) ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+  if (isStandalone) {
+    setTimeout(function () { location.replace(APP_URL); }, 400);
+  }
+  function openApp() { location.replace(APP_URL); }
 </script>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column;
     align-items: center; justify-content: center; background: #FFF4E0;
-    font-family: -apple-system, 'Hiragino Sans', sans-serif; color: #4A3A28; }
-  img { width: 120px; height: 120px; border-radius: 28px; }
-  p { margin: 18px 0 0; font-size: 15px; }
-  a { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 12px;
-    background: #2F6B4F; color: #fff; text-decoration: none; font-size: 15px; }
+    font-family: -apple-system, 'Hiragino Sans', sans-serif; color: #4A3A28;
+    padding: 24px; box-sizing: border-box; text-align: center; }
+  img.appicon { width: 120px; height: 120px; border-radius: 28px; }
+  p { margin: 18px 0 0; font-size: 15px; line-height: 1.7; }
+  a.btn { display: inline-block; margin-top: 18px; padding: 13px 24px; border-radius: 12px;
+    background: #2F6B4F; color: #fff; text-decoration: none; font-size: 16px; }
 </style>
 </head>
 <body>
-<img src="icon.png" alt="新豆開発">
-<p>新豆開発を開いています…</p>
-<a href="#" onclick="location.replace(APP_URL); return false;">開かないときはこちら</a>
+<img class="appicon" src="icon.png" alt="新豆開発">
+<p id="msg">新豆開発</p>
+<a class="btn" href="#" onclick="openApp(); return false;">アプリを開く</a>
+<script>
+  if (isStandalone) {
+    document.getElementById("msg").textContent = "新豆開発を開いています…";
+  } else {
+    document.getElementById("msg").innerHTML =
+      "このページを「ホーム画面に追加」すると、<br>このアイコンでアプリを開けるようになります。<br>追加のしかた：共有ボタン →「ホーム画面に追加」";
+  }
+</script>
 </body>
 </html>
