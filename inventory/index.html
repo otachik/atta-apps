@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在庫チェック</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="在庫チェック">
+<script>
+  // 両アプリの実行URL（…/exec で終わるもの）をここに貼ってください
+  var APP_URL = "https://script.google.com/macros/s/AKfycbwReKTXoT9mA2ZdSdS4E9t4NQ6bUIhdGLgBme3H61jBTgsQ_nM4vvXWrU_ZINO8kTap/exec";
+  setTimeout(function () {
+    if (APP_URL && APP_URL.indexOf("https://script.google.com/macros/s/AKfycbwReKTXoT9mA2ZdSdS4E9t4NQ6bUIhdGLgBme3H61jBTgsQ_nM4vvXWrU_ZINO8kTap/exec") === -1) {
+      location.replace(APP_URL);
+    }
+  }, 400);
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; background: #FFF4E0;
+    font-family: -apple-system, 'Hiragino Sans', sans-serif; color: #4A3A28; }
+  img { width: 120px; height: 120px; border-radius: 28px; }
+  p { margin: 18px 0 0; font-size: 15px; }
+  a { display: inline-block; margin-top: 16px; padding: 12px 22px; border-radius: 12px;
+    background: #2F6B4F; color: #fff; text-decoration: none; font-size: 15px; }
+</style>
+</head>
+<body>
+<img src="icon.png" alt="在庫チェック">
+<p>在庫チェックを開いています…</p>
+<a href="#" onclick="location.replace(APP_URL); return false;">開かないときはこちら</a>
+</body>
+</html>
